@@ -24,6 +24,30 @@
           "value": "精确证书将用一个代数恒等式确立无权六顶点环的一级投影算符松弛的精确性。"
         }
       },
+      "review": {
+        "boundary_cases": "The closing edge is the unordered pair of vertices zero and five. Nonedges have zero cost and retain their generator and relation obligations. Repeated endpoints are excluded from the domains that require distinct vertices.",
+        "correspondence": {
+          "conclusion": "The stated objective is subtracted from the true largest eigenvalue times the algebra unit. The result must equal a finite sum of adjoint squares plus a scalar combination of the three degree-two relation families.",
+          "correspondence": "The frozen Lean declaration evaluates physical projectors with bit swaps and represents formal expressions in a free complex algebra. A greatest unit-vector expectation fixes the certificate energy.",
+          "definitions": "Section Three, subsection B defines the singlet Hamiltonian and the projector relations. Section Three, subsection C defines the degree-one affine factors and the degree-two deformation span for level one.",
+          "hypotheses": "The physical space has one qubit per vertex. Each of the six cycle edges has weight one and each of the nine other unordered vertex pairs has weight zero. All fifteen pairs index projectors and formal generators.",
+          "reviewer": "site-review-TWv1yYLkEy15gyQXvUyzSo7as0IwxcPIlZuxseMGH2U",
+          "scope": "The proposition concerns the fixed unweighted six-cycle and the projector hierarchy at level one. The paper separately reports level-two Pauli numerics and describes a Hamiltonian decomposition and a primal Gram matrix.",
+          "source_statement": "The opening paragraph of Appendix D on printed page thirty-five identifies the missing analytic first-level projector certificate for exactly six qubits. The final discussion paragraph on printed page twenty-six independently restates that gap."
+        },
+        "dependencies": "The audit uses the third arXiv version of the original paper, the same-revision frozen manuscript and Mathlib target, and the paper’s moment and sum-of-squares definitions. The target has one Mathlib import.",
+        "domains": "Vertices are indexed from zero through five, states have sixty-four complex amplitudes, the energy is real, and the affine and relation coefficients are complex.",
+        "evidence": {
+          "audit_sha256": "1b4b9a866a087d21e1b5cd95fb35c3958613a15deca531bf4c616386f85634ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7741b82dcf342cae851815805aad24eb2ea7b70661d778a8d2e40d2eca6cc244"
+        },
+        "nonvacuity": "A computational basis state has squared norm one. The largest Rayleigh value is attained for the finite Hermitian Hamiltonian, and the required identity still imposes every free-algebra coefficient.",
+        "preparer": "site-publication-3b8f0335014cfb516a8c4eecd39306e37eb4a5e7",
+        "reviewer": "site-review-TWv1yYLkEy15gyQXvUyzSo7as0IwxcPIlZuxseMGH2U",
+        "source_sha256": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d",
+        "target_digest": "a43f4f07e23ecee0a89cdf3be9cf0e6824c6bb5c6263330a1746cc157201f4ad"
+      },
       "source": {
         "authors": [
           "Jun Takahashi",
@@ -39,7 +63,7 @@
         "revision": "3b8f0335014cfb516a8c4eecd39306e37eb4a5e7",
         "sha256": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a43f4f07e23ecee0a89cdf3be9cf0e6824c6bb5c6263330a1746cc157201f4ad"
     }
   }
