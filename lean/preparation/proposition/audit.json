@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal index zero for the physical vertex labeled one in the paper only relabels the cycle. The edge joining the last and first vertices is included exactly once.",
+      "clause": "cycle-objective",
+      "conclusion": "Expanding the two halves of Equation D one leaves one copy of each of the six adjacent projectors, which is the cycle sum in the manuscript.",
+      "definitions": "The weighted sum uses one on consecutive vertex labels and on the closing pair, and zero on the other pairs. The formal objective uses the same weight function.",
+      "dependencies": "Section Two gives the zero-weight convention, Equation twenty-one gives the Hamiltonian, and Equation D one supplies the edge weights after expansion.",
+      "hypotheses": "Appendix D fixes the unweighted six-qubit cycle, with one qubit at every vertex. Section Two represents missing edges by zero weights.",
+      "nonvacuity": "The cycle contains six actual edges with unit weights, and each connects distinct vertices. The Hamiltonian is defined on all sixty-four basis configurations.",
+      "quantifiers": "There are exactly six vertices. Both objectives count each cyclic edge once, and the physical sum is over all unordered distinct pairs with fixed weights.",
+      "scope_and_credit": "The original authors fixed this instance in Appendix D. The cycle weight and Hamiltonian definitions identify the instance to which their certificate gap applies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A swap fixes any basis configuration whose two selected bits agree. Its local projector then vanishes on that configuration, as the singlet formula requires.",
+      "clause": "physical-projector",
+      "conclusion": "The Lean matrix entry is the weighted difference of identity and swap entries divided by two, yielding the same physical operator as the manuscript.",
+      "definitions": "Swapping the two Boolean coordinates gives the two-qubit swap. Half the identity minus half this swap projects onto the antisymmetric singlet space.",
+      "dependencies": "Equations twenty-one through twenty-four supply the paper’s normalization. Its capital P denotes the swap, while the manuscript labels the singlet projector with capital P.",
+      "hypotheses": "The underlying Hilbert space is the sixfold tensor product of complex two-dimensional spaces. The other coordinates of a basis configuration stay fixed under the swap.",
+      "nonvacuity": "For a pair of different bits the normalized antisymmetric combination of the two swapped configurations spans the local singlet space.",
+      "quantifiers": "For every unordered distinct pair and every pair of computational basis configurations, the Hamiltonian uses the matrix entry of that pair projector.",
+      "scope_and_credit": "The physical projector is the original authors’ Quantum Max Cut operator under the manuscript notation. This part fixes the eigenvalue used by the desired certificate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An affine factor may have a nonzero constant alone, and a nonedge may occur in a factor even though its direct coefficient in the objective is zero.",
+      "clause": "formal-generators",
+      "conclusion": "The affine map gives precisely the complex span of the unit and first-degree monomials. Its conjugated version gives the formal adjoint on that same span.",
+      "definitions": "The free complex algebra supplies the identity and noncommuting words. Sorting the pair makes the two endpoint orders one generator, and the affine adjoint conjugates coefficients.",
+      "dependencies": "Definition Three dot Five, Equation twenty-nine, identifies the endpoint orders and specifies self-adjointness. Definition Three dot Thirteen chooses the degree-one span.",
+      "hypotheses": "The generators are formally self-adjoint, and all nine zero-weight pairs continue to occur in the algebra. Affine coefficients lie in the complex field.",
+      "nonvacuity": "The affine coefficient type contains a coordinate for the unit even when each generator coefficient is zero. Every generator is available as a distinct degree-one monomial.",
+      "quantifiers": "One generator ranges over each of the fifteen unordered pairs. Each affine factor has one constant coefficient and one coefficient for every such generator.",
+      "scope_and_credit": "The proof obligation retains the original authors’ full projector algebra for the six-cycle and uses the same scope for constraints on weighted and zero-weight pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither a self-pair nor any adjacency requirement occurs in this relation family. The closing pair and each nonedge are legitimate indices.",
+      "clause": "idempotence",
+      "conclusion": "Imposing the first relation makes the square of each generator equal that generator, exactly as in Equation twenty-six.",
+      "definitions": "The Lean relation squares the formal generator and subtracts the generator. It is a degree-two polynomial in the free algebra.",
+      "dependencies": "Equation twenty-six in Definition Three dot Five supplies idempotence. Equation sixty-three lets its degree-two polynomial contribute with a scalar coefficient at level one.",
+      "hypotheses": "A single pair always has two distinct endpoints. Every physical singlet projector is idempotent, including those whose objective weight is zero.",
+      "nonvacuity": "All fifteen distinct pair indices give a polynomial of this form. Physical substitution makes each polynomial evaluate to zero.",
+      "quantifiers": "The first relation is included for every unordered pair of distinct vertices, with one complex coefficient for each such pair in the deformation.",
+      "scope_and_credit": "This relation is part of the original authors’ projector hierarchy and is used in the frozen certificate as a constraint deformation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs that overlap at one endpoint are handled by the third family. Keeping both orders for disjoint pairs leaves their complex linear span the same.",
+      "clause": "disjoint-commutation",
+      "conclusion": "The polynomial vanishes precisely when the two generators commute, as required by Equation twenty-seven for disjoint supports.",
+      "definitions": "The four endpoint inequalities define disjointness. The Lean commutator subtracts the second multiplication order from the first.",
+      "dependencies": "Equation twenty-seven supplies the relation and the degree bound in Equation sixty-three permits precisely its scalar multiples at level one.",
+      "hypotheses": "The two pairs are disjoint exactly when no endpoint of either pair is shared. Both pairs are available regardless of the values of their weights.",
+      "nonvacuity": "There are ninety ordered disjoint pair choices on six vertices. Physical operators on disjoint tensor factors commute.",
+      "quantifiers": "The second family includes every ordered choice of two unordered pairs with four distinct endpoints. Reversing the pair order negates the relation.",
+      "scope_and_credit": "The disjoint commutator is part of the original projector hierarchy and contributes a homogeneous quadratic deformation to the certificate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closing pair can be a nonedge of the cycle and still enters the half-scaled linear term. A vertex repetition would violate the triple subtype.",
+      "clause": "overlap-relation",
+      "conclusion": "The resulting polynomial is the anticommutator minus the half-scaled linear term in Equation twenty-eight, with the closing generator subtracted inside that term.",
+      "definitions": "The first and second terms are the two multiplication orders of the overlapping generators. The subtracted term is half the sum of these generators minus the closing generator.",
+      "dependencies": "Equation twenty-eight supplies the polynomial, Equation twenty-nine permits sorting each pair, and Equation sixty-three supplies its coefficient domain.",
+      "hypotheses": "The middle vertex is the shared endpoint, and the other two vertices are distinct from it and from each other. Sorting the pair indices preserves each generator identity.",
+      "nonvacuity": "There are one hundred and twenty ordered distinct triples, so each choice of a middle vertex for three distinct vertices is represented.",
+      "quantifiers": "The third family ranges over all ordered triples of distinct vertices. Their first, middle, and last positions fix the two overlapping pairs and their closing pair.",
+      "scope_and_credit": "The third family is the original authors’ shared-endpoint constraint and the frozen goal uses its original sign and normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit condition excludes the zero vector. Any degeneracy of the largest eigenvalue leaves the maximal value unique and allows any unit vector in the eigenspace.",
+      "clause": "largest-physical-eigenvalue",
+      "conclusion": "The finite-dimensional variational characterization identifies the greatest expectation with the largest eigenvalue. The same energy appears as a scalar in the polynomial identity.",
+      "definitions": "The squared norm is the sum of squared complex moduli, and the expectation is the real part of the conjugate quadratic form for the physical Hamiltonian.",
+      "dependencies": "Section Two fixes the paper’s extremal-eigenvalue notation, while Equations twenty-one and thirty fix the maximization and the normalization.",
+      "hypotheses": "The bit swap is an involution and its matrix is symmetric. Each physical summand is Hermitian and all its physical weights are real.",
+      "nonvacuity": "The unit sphere contains every unit basis vector and a finite-dimensional Hermitian operator admits a unit eigenvector for its largest eigenvalue.",
+      "quantifiers": "There is a real energy that is the greatest member of the set of all expectations attained by complex unit vectors on the six-qubit space.",
+      "scope_and_credit": "This clause uses the largest eigenvalue of the original six-cycle Quantum Max Cut instance. The paper calls its extremizing state a ground state under its convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty square family is allowed by finiteness and still has to satisfy the full free-algebra identity. Degree two permits only constant left and right multipliers for the constraint generators.",
+      "clause": "exact-level-one-certificate",
+      "conclusion": "The left side is the maximum energy times the unit minus the formal objective. Every feasible moment functional sends each relation to zero and each adjoint square to a nonnegative value, giving the matching upper bound.",
+      "definitions": "The adjoint of an affine factor conjugates each coefficient and fixes the self-adjoint generators. The square multiplies that adjoint by the original factor in that order.",
+      "dependencies": "Definition Three dot Ten gives the normalized positive moment functional. Definition Three dot Thirteen, Equations sixty-one through sixty-eight, supplies the dual certificate. The printed page ten identifies the primal and dual values.",
+      "hypotheses": "The factors have degree at most one and the deformation is a complex linear combination of the displayed degree-two relations. The energy is fixed by the physical maximum.",
+      "nonvacuity": "An exact physical maximizing state supplies a feasible moment functional that attains the scalar on the left as its objective. All candidate coefficients must also satisfy the polynomial equality.",
+      "quantifiers": "A natural number certifies the size of the finite family. The proposition existentially binds its complex affine coefficients and all three complex relation coefficient families.",
+      "scope_and_credit": "Appendix D assigns the analytic certificate question to the six paper authors. The reported primal Gram vectors are retained as their contribution, and the frozen obligation asks for the dual representation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7741b82dcf342cae851815805aad24eb2ea7b70661d778a8d2e40d2eca6cc244",
+  "repository": "lean4human/L4H-20261211-200204-4D42-SixCycleProjectorSumOfSquaresCertificate",
+  "reviewer_operation": "site-review-TWv1yYLkEy15gyQXvUyzSo7as0IwxcPIlZuxseMGH2U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed page thirty-five opening paragraph of Appendix D identifies a missing analytic level-one projector certificate on the fixed six-qubit cycle, and Equation D one determines its six edge terms. The manuscript and declaration both specify the corresponding physical Hamiltonian, all unordered pair generators, affine factors, the three projector relation families, the physical maximal value, and the exact free-algebra identity. Equations twenty-five through thirty and sixty-one through sixty-eight supply the definitions and certificate direction. The separate Pauli observation and the primal moment-matrix construction stay outside this certificate obligation.",
+  "source_digest": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d",
+  "target_id": "proposition"
+}
