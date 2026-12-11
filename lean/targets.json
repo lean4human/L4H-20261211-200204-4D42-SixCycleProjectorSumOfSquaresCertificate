@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200204-4D42-SixCycleProjectorSumOfSquaresCertificate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give an exact first-level projector sum-of-squares certificate for Quantum Max Cut on the unweighted six-vertex cycle $C_6$. Let $H=\\sum_{i=0}^{5}P_{i,i+1}$, with indices taken modulo six, and let $\\theta=\\sum_{i=0}^{5}h_{i,i+1}$ be the corresponding formal objective. Find a finite family of affine linear polynomials $\\psi_a$ in the projector symbols and a polynomial $\\beta$ in the complex linear span of the degree-two relations below such that\n$$\\lambda_{\\max}(H)1-\\theta=\\sum_a\\psi_a^\\ast\\psi_a+\\beta.$$\nThis identity certifies that the first-level projector relaxation attains the largest eigenvalue of $H$.",
+          "title": "A first-level projector sum-of-squares certificate for the six-cycle",
+          "value": "An exact certificate would establish tightness of the first-level projector relaxation for the unweighted six-cycle without relying on numerical optimization."
+        },
+        "zh": {
+          "statement": "给出无权六顶点环 $C_6$ 的量子最大割的精确一级投影算符平方和证书。设 $H=\\sum_{i=0}^{5}P_{i,i+1}$，下标按模六计算，并令 $\\theta=\\sum_{i=0}^{5}h_{i,i+1}$ 为相应的形式目标多项式。求有限族投影算符符号的仿射线性多项式 $\\psi_a$，以及属于下列二次关系的复线性张成空间的多项式 $\\beta$，使得\n$$\\lambda_{\\max}(H)1-\\theta=\\sum_a\\psi_a^\\ast\\psi_a+\\beta.$$\n该恒等式证实一级投影算符松弛达到 $H$ 的最大特征值。",
+          "title": "六顶点环的一级投影算符平方和证书",
+          "value": "精确证书将用一个代数恒等式确立无权六顶点环的一级投影算符松弛的精确性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jun Takahashi",
+          "Chaithanya Rayudu",
+          "Cunlu Zhou",
+          "Robbie King",
+          "Kevin Thompson",
+          "Ojas Parekh"
+        ],
+        "locator": "Appendix D, opening paragraph and Hamiltonian decomposition, printed page thirty-five",
+        "path": "README.md",
+        "prior_credit": "Takahashi and coauthors reported numerical evidence and gave the Gram-vector structure for the six-qubit cycle. They recorded the missing analytic first-level projector sum-of-squares certificate in the opening paragraph of Appendix D.",
+        "revision": "3b8f0335014cfb516a8c4eecd39306e37eb4a5e7",
+        "sha256": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d"
+      },
+      "state": "preparing",
+      "target_digest": "a43f4f07e23ecee0a89cdf3be9cf0e6824c6bb5c6263330a1746cc157201f4ad"
+    }
+  }
 }
