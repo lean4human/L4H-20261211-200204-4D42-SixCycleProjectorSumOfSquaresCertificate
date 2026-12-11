@@ -1,0 +1,122 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Give an exact first-level projector sum-of-squares certificate for Quantum Max Cut on the unweighted six-vertex cycle $C_6$. Let $H=\\sum_{i=0}^{5}P_{i,i+1}$, with indices taken modulo six, and let $\\theta=\\sum_{i=0}^{5}h_{i,i+1}$ be the corresponding formal objective. Find a finite family of affine linear polynomials $\\psi_a$ in the projector symbols and a polynomial $\\beta$ in the complex linear span of the degree-two relations below such that",
+      "id": "cycle-objective",
+      "lean_fragment": "    let weight : Pair → ℂ := fun p =>\n      if p.val.2.val = p.val.1.val + 1 ∨ p.val = (0, 5) then 1 else 0\n    let Config := Fin 6 → Bool\n    let swapBits : Pair → Config → Config := fun p t =>\n      Function.update (Function.update t p.val.1 (t p.val.2)) p.val.2 (t p.val.1)\n    let hamiltonian : Config → Config → ℂ := fun s t =>\n      Finset.univ.sum (fun p : Pair =>\n        weight p * ((if s = t then 1 else 0) - (if s = swapBits p t then 1 else 0)) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each vertex carries one qubit. The cycle edges have unit weight and all other pairs have weight zero. For every unordered pair of distinct vertices, $P_{ij}=(I-\\operatorname{SWAP}_{ij})/2$ is the physical singlet projector on the six-qubit space. The fifteen symbols $h_{ij}=h_{ji}$ are formal self-adjoint noncommuting generators, including the pairs of weight zero. The polynomial identity is in the free complex algebra on these generators with unit $1$.",
+      "id": "physical-projector",
+      "lean_fragment": "    let Config := Fin 6 → Bool\n    let swapBits : Pair → Config → Config := fun p t =>\n      Function.update (Function.update t p.val.1 (t p.val.2)) p.val.2 (t p.val.1)\n    let hamiltonian : Config → Config → ℂ := fun s t =>\n      Finset.univ.sum (fun p : Pair =>\n        weight p * ((if s = t then 1 else 0) - (if s = swapBits p t then 1 else 0)) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each vertex carries one qubit. The cycle edges have unit weight and all other pairs have weight zero. For every unordered pair of distinct vertices, $P_{ij}=(I-\\operatorname{SWAP}_{ij})/2$ is the physical singlet projector on the six-qubit space. The fifteen symbols $h_{ij}=h_{ji}$ are formal self-adjoint noncommuting generators, including the pairs of weight zero. The polynomial identity is in the free complex algebra on these generators with unit $1$.",
+      "id": "formal-generators",
+      "lean_fragment": "    let Polynomial := FreeAlgebra ℂ Pair\n    let h : Pair → Polynomial := fun p => FreeAlgebra.ι ℂ p\n    let scalar : ℂ → Polynomial := algebraMap ℂ Polynomial\n    let affine : (ℂ → ℂ) → (Option Pair → ℂ) → Polynomial := fun transform c =>\n      scalar (transform (c none)) +\n        Finset.univ.sum (fun p : Pair => scalar (transform (c (some p))) * h p)\n    let objective : Polynomial :=\n      Finset.univ.sum (fun p : Pair => scalar (weight p) * h p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining degree-two relation polynomials are\n$$\nh_{ij}^2-h_{ij},\\qquad\nh_{ij}h_{kl}-h_{kl}h_{ij},\\qquad\nh_{ij}h_{jk}+h_{jk}h_{ij}-\\tfrac12(h_{ij}+h_{jk}-h_{ik}).\n$$\nThey range over all pairs of distinct vertices, all disjoint pairs, and all ordered triples of distinct vertices, respectively. The coefficients of each $\\psi_a$ may be complex.",
+      "id": "idempotence",
+      "lean_fragment": "    let idempotence : Pair → Polynomial := fun p => h p * h p - h p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining degree-two relation polynomials are\n$$\nh_{ij}^2-h_{ij},\\qquad\nh_{ij}h_{kl}-h_{kl}h_{ij},\\qquad\nh_{ij}h_{jk}+h_{jk}h_{ij}-\\tfrac12(h_{ij}+h_{jk}-h_{ik}).\n$$\nThey range over all pairs of distinct vertices, all disjoint pairs, and all ordered triples of distinct vertices, respectively. The coefficients of each $\\psi_a$ may be complex.",
+      "id": "disjoint-commutation",
+      "lean_fragment": "    let commutator : DisjointPairs → Polynomial := fun pq =>\n      h pq.val.1 * h pq.val.2 - h pq.val.2 * h pq.val.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining degree-two relation polynomials are\n$$\nh_{ij}^2-h_{ij},\\qquad\nh_{ij}h_{kl}-h_{kl}h_{ij},\\qquad\nh_{ij}h_{jk}+h_{jk}h_{ij}-\\tfrac12(h_{ij}+h_{jk}-h_{ik}).\n$$\nThey range over all pairs of distinct vertices, all disjoint pairs, and all ordered triples of distinct vertices, respectively. The coefficients of each $\\psi_a$ may be complex.",
+      "id": "overlap-relation",
+      "lean_fragment": "    let overlapRelation : Triple → Polynomial := fun t =>\n      let i := t.val.1\n      let j := t.val.2.1\n      let k := t.val.2.2\n      let a := h (pair i j t.property.1)\n      let b := h (pair j k t.property.2.2)\n      let c := h (pair i k t.property.2.1)\n      a * b + b * a - scalar (1 / 2) * (a + b - c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an exact first-level projector sum-of-squares certificate for Quantum Max Cut on the unweighted six-vertex cycle $C_6$. Let $H=\\sum_{i=0}^{5}P_{i,i+1}$, with indices taken modulo six, and let $\\theta=\\sum_{i=0}^{5}h_{i,i+1}$ be the corresponding formal objective. Find a finite family of affine linear polynomials $\\psi_a$ in the projector symbols and a polynomial $\\beta$ in the complex linear span of the degree-two relations below such that\n$$\\lambda_{\\max}(H)1-\\theta=\\sum_a\\psi_a^\\ast\\psi_a+\\beta.$$\nThis identity certifies that the first-level projector relaxation attains the largest eigenvalue of $H$.",
+      "id": "largest-physical-eigenvalue",
+      "lean_fragment": "    ∃ energy : ℝ,\n      IsGreatest {e : ℝ | ∃ v : Config → ℂ, normSquared v = 1 ∧ expectation v = e} energy ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an exact first-level projector sum-of-squares certificate for Quantum Max Cut on the unweighted six-vertex cycle $C_6$. Let $H=\\sum_{i=0}^{5}P_{i,i+1}$, with indices taken modulo six, and let $\\theta=\\sum_{i=0}^{5}h_{i,i+1}$ be the corresponding formal objective. Find a finite family of affine linear polynomials $\\psi_a$ in the projector symbols and a polynomial $\\beta$ in the complex linear span of the degree-two relations below such that\n$$\\lambda_{\\max}(H)1-\\theta=\\sum_a\\psi_a^\\ast\\psi_a+\\beta.$$\nThis identity certifies that the first-level projector relaxation attains the largest eigenvalue of $H$.",
+      "id": "exact-level-one-certificate",
+      "lean_fragment": "      ∃ (squareCount : ℕ) (coefficients : Fin squareCount → Option Pair → ℂ)\n        (idempotenceCoefficients : Pair → ℂ) (commutatorCoefficients : DisjointPairs → ℂ)\n        (overlapCoefficients : Triple → ℂ),\n        scalar (energy : ℂ) - objective =\n          Finset.univ.sum (fun i : Fin squareCount =>\n            affine star (coefficients i) * affine id (coefficients i)) +\n          Finset.univ.sum (fun p : Pair => scalar (idempotenceCoefficients p) * idempotence p) +\n          Finset.univ.sum (fun pq : DisjointPairs =>\n            scalar (commutatorCoefficients pq) * commutator pq) +\n          Finset.univ.sum (fun t : Triple => scalar (overlapCoefficients t) * overlapRelation t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b8f0335014cfb516a8c4eecd39306e37eb4a5e7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for a finite sum of squares of affine polynomials in the singlet-projector generators, together with a complex linear combination of their defining relations. The constant term on the left uses the largest eigenvalue of the physical Hamiltonian.",
+      "credit": "Jun Takahashi, Chaithanya Rayudu, Cunlu Zhou, Robbie King, Kevin Thompson, and Ojas Parekh reported the numerical agreement, supplied the moment-matrix Gram vectors, and recorded the missing analytic projector certificate in Appendix D of their third preprint version.",
+      "motivation": "Numerical evidence suggests that the first-level projector relaxation reaches the largest eigenvalue of the six-cycle Quantum Max Cut Hamiltonian. An exact sum of squares would establish that equality algebraically.",
+      "statement": "Give an exact first-level projector sum-of-squares certificate for Quantum Max Cut on the unweighted six-vertex cycle $C_6$. Let $H=\\sum_{i=0}^{5}P_{i,i+1}$, with indices taken modulo six, and let $\\theta=\\sum_{i=0}^{5}h_{i,i+1}$ be the corresponding formal objective. Find a finite family of affine linear polynomials $\\psi_a$ in the projector symbols and a polynomial $\\beta$ in the complex linear span of the degree-two relations below such that\n$$\\lambda_{\\max}(H)1-\\theta=\\sum_a\\psi_a^\\ast\\psi_a+\\beta.$$\nThis identity certifies that the first-level projector relaxation attains the largest eigenvalue of $H$.",
+      "title": "A first-level projector sum-of-squares certificate for the six-cycle"
+    },
+    "zh": {
+      "contribution": "冻结命题要求在单态投影算符的形式生成元中给出有限个仿射多项式的平方和，并加入定义关系的复线性组合。等式左侧的标量由物理哈密顿量的最大特征值确定。",
+      "credit": "Jun Takahashi、Chaithanya Rayudu、Cunlu Zhou、Robbie King、Kevin Thompson 和 Ojas Parekh 在预印本第三版附录 D 报告数值吻合、给出矩矩阵的格拉姆向量，并明确记录解析投影算符证书的缺口。",
+      "motivation": "数值结果表明，无权六顶点环的一级投影算符松弛有望达到量子最大割哈密顿量的最大特征值。精确平方和证书可用代数恒等式确立这一等式。",
+      "statement": "给出无权六顶点环 $C_6$ 的量子最大割的精确一级投影算符平方和证书。设 $H=\\sum_{i=0}^{5}P_{i,i+1}$，下标按模六计算，并令 $\\theta=\\sum_{i=0}^{5}h_{i,i+1}$ 为相应的形式目标多项式。求有限族投影算符符号的仿射线性多项式 $\\psi_a$，以及属于下列二次关系的复线性张成空间的多项式 $\\beta$，使得\n$$\\lambda_{\\max}(H)1-\\theta=\\sum_a\\psi_a^\\ast\\psi_a+\\beta.$$\n该恒等式证实一级投影算符松弛达到 $H$ 的最大特征值。",
+      "title": "六顶点环的一级投影算符平方和证书"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200204-4D42-SixCycleProjectorSumOfSquaresCertificate",
+  "review_scope": {
+    "boundary_cases": "The closing edge is the unordered pair of vertices zero and five. Nonedges have zero cost and retain their generator and relation obligations. Repeated endpoints are excluded from the domains that require distinct vertices.",
+    "correspondence": {
+      "conclusion": "The stated objective is subtracted from the true largest eigenvalue times the algebra unit. The result must equal a finite sum of adjoint squares plus a scalar combination of the three degree-two relation families.",
+      "correspondence": "The frozen Lean declaration evaluates physical projectors with bit swaps and represents formal expressions in a free complex algebra. A greatest unit-vector expectation fixes the certificate energy.",
+      "definitions": "Section Three, subsection B defines the singlet Hamiltonian and the projector relations. Section Three, subsection C defines the degree-one affine factors and the degree-two deformation span for level one.",
+      "hypotheses": "The physical space has one qubit per vertex. Each of the six cycle edges has weight one and each of the nine other unordered vertex pairs has weight zero. All fifteen pairs index projectors and formal generators.",
+      "reviewer": "site-review-TWv1yYLkEy15gyQXvUyzSo7as0IwxcPIlZuxseMGH2U",
+      "scope": "The proposition concerns the fixed unweighted six-cycle and the projector hierarchy at level one. The paper separately reports level-two Pauli numerics and describes a Hamiltonian decomposition and a primal Gram matrix.",
+      "source_statement": "The opening paragraph of Appendix D on printed page thirty-five identifies the missing analytic first-level projector certificate for exactly six qubits. The final discussion paragraph on printed page twenty-six independently restates that gap."
+    },
+    "dependencies": "The audit uses the third arXiv version of the original paper, the same-revision frozen manuscript and Mathlib target, and the paper’s moment and sum-of-squares definitions. The target has one Mathlib import.",
+    "domains": "Vertices are indexed from zero through five, states have sixty-four complex amplitudes, the energy is real, and the affine and relation coefficients are complex.",
+    "nonvacuity": "A computational basis state has squared norm one. The largest Rayleigh value is attained for the finite Hermitian Hamiltonian, and the required identity still imposes every free-algebra coefficient.",
+    "preparer": "site-publication-3b8f0335014cfb516a8c4eecd39306e37eb4a5e7",
+    "reviewer": "site-review-TWv1yYLkEy15gyQXvUyzSo7as0IwxcPIlZuxseMGH2U",
+    "source_sha256": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d",
+    "target_digest": "a43f4f07e23ecee0a89cdf3be9cf0e6824c6bb5c6263330a1746cc157201f4ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jun Takahashi",
+      "Chaithanya Rayudu",
+      "Cunlu Zhou",
+      "Robbie King",
+      "Kevin Thompson",
+      "Ojas Parekh"
+    ],
+    "locator": "Appendix D, opening paragraph and Hamiltonian decomposition, printed page thirty-five",
+    "path": "README.md",
+    "prior_credit": "Takahashi and coauthors reported numerical evidence and gave the Gram-vector structure for the six-qubit cycle. They recorded the missing analytic first-level projector sum-of-squares certificate in the opening paragraph of Appendix D.",
+    "revision": "3b8f0335014cfb516a8c4eecd39306e37eb4a5e7",
+    "sha256": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d"
+  },
+  "source_digest": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d",
+  "sources": {
+    "README.md": {
+      "sha256": "b9092f800840e1285682eadf85e8093184717c65a03c13ed29d98ffb2478f00d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let Pair := {p : Fin 6 × Fin 6 // p.1 < p.2}\n    letI : Fintype Pair := Fintype.ofFinite Pair\n    let pair : (i j : Fin 6) → i ≠ j → Pair := fun i j distinct =>\n      if ordered : i < j then ⟨(i, j), ordered⟩\n      else ⟨(j, i), lt_of_le_of_ne (le_of_not_gt ordered) (Ne.symm distinct)⟩\n    let Triple := {t : Fin 6 × Fin 6 × Fin 6 //\n      t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2}\n    letI : Fintype Triple := Fintype.ofFinite Triple\n    let disjoint : Pair → Pair → Prop := fun p q =>\n      p.val.1 ≠ q.val.1 ∧ p.val.1 ≠ q.val.2 ∧ p.val.2 ≠ q.val.1 ∧ p.val.2 ≠ q.val.2\n    let DisjointPairs := {pq : Pair × Pair // disjoint pq.1 pq.2}\n    letI : Fintype DisjointPairs := Fintype.ofFinite DisjointPairs\n    let weight : Pair → ℂ := fun p =>\n      if p.val.2.val = p.val.1.val + 1 ∨ p.val = (0, 5) then 1 else 0\n    let Config := Fin 6 → Bool\n    let swapBits : Pair → Config → Config := fun p t =>\n      Function.update (Function.update t p.val.1 (t p.val.2)) p.val.2 (t p.val.1)\n    let hamiltonian : Config → Config → ℂ := fun s t =>\n      Finset.univ.sum (fun p : Pair =>\n        weight p * ((if s = t then 1 else 0) - (if s = swapBits p t then 1 else 0)) / 2)\n    let normSquared : (Config → ℂ) → ℝ := fun v =>\n      Finset.univ.sum (fun s : Config => Complex.normSq (v s))\n    let expectation : (Config → ℂ) → ℝ := fun v =>\n      (Finset.univ.sum (fun s : Config =>\n        Finset.univ.sum (fun t : Config => star (v s) * hamiltonian s t * v t))).re\n    let Polynomial := FreeAlgebra ℂ Pair\n    let h : Pair → Polynomial := fun p => FreeAlgebra.ι ℂ p\n    let scalar : ℂ → Polynomial := algebraMap ℂ Polynomial\n    let affine : (ℂ → ℂ) → (Option Pair → ℂ) → Polynomial := fun transform c =>\n      scalar (transform (c none)) +\n        Finset.univ.sum (fun p : Pair => scalar (transform (c (some p))) * h p)\n    let objective : Polynomial :=\n      Finset.univ.sum (fun p : Pair => scalar (weight p) * h p)\n    let idempotence : Pair → Polynomial := fun p => h p * h p - h p\n    let commutator : DisjointPairs → Polynomial := fun pq =>\n      h pq.val.1 * h pq.val.2 - h pq.val.2 * h pq.val.1\n    let overlapRelation : Triple → Polynomial := fun t =>\n      let i := t.val.1\n      let j := t.val.2.1\n      let k := t.val.2.2\n      let a := h (pair i j t.property.1)\n      let b := h (pair j k t.property.2.2)\n      let c := h (pair i k t.property.2.1)\n      a * b + b * a - scalar (1 / 2) * (a + b - c)\n    ∃ energy : ℝ,\n      IsGreatest {e : ℝ | ∃ v : Config → ℂ, normSquared v = 1 ∧ expectation v = e} energy ∧\n      ∃ (squareCount : ℕ) (coefficients : Fin squareCount → Option Pair → ℂ)\n        (idempotenceCoefficients : Pair → ℂ) (commutatorCoefficients : DisjointPairs → ℂ)\n        (overlapCoefficients : Triple → ℂ),\n        scalar (energy : ℂ) - objective =\n          Finset.univ.sum (fun i : Fin squareCount =>\n            affine star (coefficients i) * affine id (coefficients i)) +\n          Finset.univ.sum (fun p : Pair => scalar (idempotenceCoefficients p) * idempotence p) +\n          Finset.univ.sum (fun pq : DisjointPairs =>\n            scalar (commutatorCoefficients pq) * commutator pq) +\n          Finset.univ.sum (fun t : Triple => scalar (overlapCoefficients t) * overlapRelation t)\n",
+    "state": "preparing",
+    "target_digest": "a43f4f07e23ecee0a89cdf3be9cf0e6824c6bb5c6263330a1746cc157201f4ad"
+  },
+  "target_id": "proposition"
+}
